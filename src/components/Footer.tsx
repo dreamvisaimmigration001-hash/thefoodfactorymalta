@@ -100,6 +100,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Factory Dispatches & News
                 </button>
               </li>
+              <li>
+                <button onClick={() => onNavigate('careers')} className="text-[#C13B2B] font-semibold hover:underline transition-colors">
+                  Careers & Job Openings
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('verification')} className="text-emerald-400 font-semibold hover:underline transition-colors">
+                  Verify Offer Letter
+                </button>
+              </li>
             </ul>
           </div>
 

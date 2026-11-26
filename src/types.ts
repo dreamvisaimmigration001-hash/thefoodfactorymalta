@@ -9,7 +9,9 @@ export type PageId =
   | 'sustainability'
   | 'story'
   | 'news'
-  | 'contact';
+  | 'contact'
+  | 'verification'
+  | 'careers';
 
 export interface StatItem {
   id: string;

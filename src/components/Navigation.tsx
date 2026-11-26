@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageId } from '../types';
 import { BrandLogo } from './BrandLogo';
+import { ShieldCheck } from 'lucide-react';
 
 interface NavigationProps {
   currentPage: PageId;
@@ -93,6 +94,20 @@ const NAV_ITEMS: NavItem[] = [
     tagline: 'Direct Commercial Inquiries · Bulebel Industrial Estate',
     previewImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
   },
+  {
+    id: 'verification',
+    number: '12',
+    label: 'VERIFY OFFER',
+    tagline: 'Official Offer Letter Verification & Document Lookup',
+    previewImage: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    id: 'careers',
+    number: '13',
+    label: 'CAREERS',
+    tagline: 'Join Europe’s Premier Food Manufacturing Complex',
+    previewImage: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80',
+  },
 ];
 
 export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
@@ -123,23 +138,23 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             : 'bg-white/90 backdrop-blur-sm border-b border-black/5 py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4">
           {/* Logo with official SVG from user */}
           <button
             onClick={() => handleSelectPage('home')}
-            className="flex items-center gap-3 text-left focus:outline-none cursor-pointer group"
+            className="flex items-center text-left focus:outline-none cursor-pointer shrink-0 mr-4 xl:mr-6"
           >
             <BrandLogo className="h-9 md:h-11" variant="dark" />
           </button>
 
           {/* Clean Nav Links */}
           <nav
-            className="hidden lg:flex items-center gap-7 text-xs font-display font-semibold uppercase tracking-wider text-[#333333]"
+            className="hidden lg:flex items-center justify-center gap-2 xl:gap-4 2xl:gap-5 text-[11px] xl:text-xs font-display font-semibold uppercase tracking-wider text-[#333333]"
             aria-label="Main Navigation"
           >
             <button
               onClick={() => handleSelectPage('about')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'about' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -147,7 +162,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('facilities')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'facilities' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -155,7 +170,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('solutions')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'solutions' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -163,7 +178,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('brands')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'brands' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -171,7 +186,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('rd')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'rd' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -179,7 +194,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('quality')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'quality' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -187,7 +202,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('sustainability')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'sustainability' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
@@ -195,19 +210,42 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             </button>
             <button
               onClick={() => handleSelectPage('story')}
-              className={`hover:text-[#C13B2B] transition-colors ${
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
                 currentPage === 'story' ? 'text-[#C13B2B] font-bold' : ''
               }`}
             >
               Our Story
             </button>
+            <button
+              onClick={() => handleSelectPage('careers')}
+              className={`hover:text-[#C13B2B] transition-colors whitespace-nowrap px-1.5 py-1 ${
+                currentPage === 'careers' ? 'text-[#C13B2B] font-bold' : ''
+              }`}
+            >
+              Careers
+            </button>
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-2 xl:ml-4">
+            {/* Elegant Vertical Divider */}
+            <div className="hidden lg:block h-6 w-px bg-black/15 mr-1 xl:mr-2" />
+
+            <button
+              onClick={() => handleSelectPage('verification')}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2 xl:py-2.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-lg transition-all whitespace-nowrap border shadow-2xs cursor-pointer ${
+                currentPage === 'verification'
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                  : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300 hover:border-slate-400'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>Verify Offer</span>
+            </button>
+
             <button
               onClick={() => handleSelectPage('contact')}
-              className="px-4 py-2 bg-[#C13B2B] hover:bg-[#A02B1D] text-white text-xs font-display font-semibold uppercase tracking-wider rounded transition-colors whitespace-nowrap shadow-sm"
+              className="px-4 xl:px-5 py-2 xl:py-2.5 bg-[#C13B2B] hover:bg-[#A02B1D] text-white text-xs sm:text-sm font-display font-bold uppercase tracking-wider rounded-lg transition-all whitespace-nowrap shadow-sm hover:shadow active:scale-[0.99] cursor-pointer"
             >
               Contact Us
             </button>
@@ -215,7 +253,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
-              className="px-3 py-2 bg-[#F4EFE6] hover:bg-[#EAE3D5] text-[#121212] border border-black/10 rounded transition-colors text-xs font-display font-bold uppercase tracking-wider flex items-center gap-1.5"
+              className="px-3.5 xl:px-4 py-2 xl:py-2.5 bg-[#F4EFE6] hover:bg-[#EAE3D5] text-[#121212] border border-black/10 rounded-lg transition-colors text-xs sm:text-sm font-display font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
             >
               <span>{isMenuOpen ? 'CLOSE ✕' : 'MENU ☰'}</span>
             </button>

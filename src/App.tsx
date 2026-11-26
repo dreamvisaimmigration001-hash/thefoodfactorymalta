@@ -15,6 +15,8 @@ import { SustainabilityPage } from './pages/SustainabilityPage';
 import { StoryPage } from './pages/StoryPage';
 import { NewsPage } from './pages/NewsPage';
 import { ContactPage } from './pages/ContactPage';
+import { VerificationPage } from './pages/VerificationPage';
+import { CareersPage } from './pages/CareersPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -35,6 +37,8 @@ export default function App() {
         'story',
         'news',
         'contact',
+        'verification',
+        'careers',
       ];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
@@ -69,6 +73,8 @@ export default function App() {
       story: 'Our Story (1989 — Present) | The Food Factory Malta',
       news: 'Factory Dispatches & News | The Food Factory Malta',
       contact: 'Contact & Commercial Inquiries | The Food Factory Malta',
+      verification: 'Offer Letter Verification & Document Lookup | Official Portal',
+      careers: 'Careers & Opportunities | The Food Factory Malta',
     };
 
     document.title = titles[currentPage] || 'The Food Factory Malta | Creating Taste';
@@ -98,6 +104,10 @@ export default function App() {
         return <NewsPage onNavigate={handleNavigate} />;
       case 'contact':
         return <ContactPage onNavigate={handleNavigate} />;
+      case 'verification':
+        return <VerificationPage onNavigate={handleNavigate} />;
+      case 'careers':
+        return <CareersPage onNavigate={handleNavigate} />;
       default:
         return <HomePage onNavigate={handleNavigate} />;
     }
